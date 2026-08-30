@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ServiceConnect - Local Services Marketplace</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">ServiceConnect</div>
+    <div id="nav-links">
+      <button onclick="switchTab('home')">Home</button>
+      <button id="nav-login" onclick="switchTab('auth')">Login / Register</button>
+      <button id="nav-cust-dash" class="hidden" onclick="switchTab('customer-dashboard')">My Bookings</button>
+      <button id="nav-prov-dash" class="hidden" onclick="switchTab('provider-dashboard')">Provider Dashboard</button>
+      <button id="nav-logout" class="hidden logout-btn" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- HOME PAGE -->
+    <section id="home" class="page-section">
+      
+      <!-- HERO SLIDER WITH PICTURES -->
+      <div class="slider-container">
+        <div class="slider">
+          <div class="slide active">
+            <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1200&q=80" alt="Electrical Work">
+            <div class="slide-content">
+              <h2>Expert Electricians & Tech Repair</h2>
+              <p>Reliable service, just a click away!</p>
+            </div>
+          </div>
+          <div class="slide">
+            <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=80" alt="Cleaning Work">
+            <div class="slide-content">
+              <h2>Professional Deep Home Cleaning</h2>
+              <p>Book background-verified cleaning experts near you.</p>
+            </div>
+          </div>
+          <div class="slide">
+            <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1200&q=80" alt="Plumbing Work">
+            <div class="slide-content">
+              <h2>Instant Plumbing Solutions</h2>
+              <p>Fix pipe leaks & bathroom fittings with top professionals.</p>
+            </div>
+          </div>
+        </div>
+
+        <button class="prev-btn" onclick="moveSlide(-1)">&#10094;</button>
+        <button class="next-btn" onclick="moveSlide(1)">&#10095;</button>
+
+        <div class="dots-container">
+          <span class="dot active" onclick="currentSlide(0)"></span>
+          <span class="dot" onclick="currentSlide(1)"></span>
+          <span class="dot" onclick="currentSlide(2)"></span>
+        </div>
+      </div>
+
+      <!-- SEARCH & FILTER -->
+      <div class="search-bar-wrapper">
+        <div class="search-bar">
+          <input type="text" id="search-input" placeholder="Search by provider name or service..." onkeyup="filterProviders()" />
+          <select id="category-filter" onchange="filterProviders()">
+            <option value="All">All Categories</option>
+            <option value="Plumbing">Plumbing</option>
+            <option value="Electrical">Electrical</option>
+            <option value="Cleaning">Cleaning</option>
+            <option value="Carpentry">Carpentry</option>
+            <option value="AC Repair">AC Repair</option>
+            <option value="Painting">Painting</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- CARDS GRID WITH PROVIDER PICTURES -->
+      <div class="grid" id="providers-grid"></div>
+    </section>
+
+    <!-- AUTHENTICATION PAGE -->
+    <section id="auth" class="page-section hidden">
+      <div class="card auth-card">
+        <h2 id="auth-title">Login</h2>
+        <form id="auth-form" onsubmit="handleAuth(event)">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="auth-email" required />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="auth-password" required />
+          </div>
+          <div class="form-group" id="role-group">
+            <label>Select Role</label>
+            <select id="auth-role">
+              <option value="customer">Customer</option>
+              <option value="provider">Service Provider</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" id="auth-submit-btn">Login</button>
+        </form>
+        <p class="toggle-auth" onclick="toggleAuthMode()">Don't have an account? Register</p>
+      </div>
+    </section>
+
+    <!-- PROVIDER DETAILS & BOOKING FORM PAGE -->
+    <section id="provider-details" class="page-section hidden">
+      <button class="btn btn-secondary" onclick="switchTab('home')">&larr; Back to Listings</button>
+      <div class="card detail-card" id="provider-info-card"></div>
+      
+      <div class="card form-card">
+        <h3>Book This Service</h3>
+        <form id="booking-form" onsubmit="handleBookingSubmit(event)">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="book-date" required />
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <input type="time" id="book-time" required />
+          </div>
+          <div class="form-group">
+            <label>Service Location</label>
+            <input type="text" id="book-location" placeholder="Full Address" required />
+          </div>
+          <div class="form-group">
+            <label>Job Description</label>
+            <textarea id="book-description" rows="3" placeholder="Describe the work required..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Confirm Booking</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- CUSTOMER DASHBOARD -->
+    <section id="customer-dashboard" class="page-section hidden">
+      <h2>My Booking Requests</h2>
+      <div id="customer-bookings-list" class="booking-list"></div>
+    </section>
+
+    <!-- PROVIDER DASHBOARD -->
+    <section id="provider-dashboard" class="page-section hidden">
+      <h2>Incoming Service Requests</h2>
+      <div id="provider-bookings-list" class="booking-list"></div>
+    </section>
+
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
